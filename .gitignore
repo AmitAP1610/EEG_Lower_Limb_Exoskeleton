@@ -1,0 +1,73 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environment secrets & configs
+.env
+.env.local
+*.pem
+*.key
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Logs & temporary reports
+logs/*
+!logs/.gitkeep
+!logs/sessions/.gitkeep
+!logs/system/.gitkeep
+reports/sessions/*
+!reports/sessions/.gitkeep
+
+# Raw & private datasets (keep only small non-sensitive sample files)
+data/raw/*
+!data/raw/eeg/.gitkeep
+!data/raw/imu/.gitkeep
+!data/raw/foot_pressure/.gitkeep
+data/processed/*
+!data/processed/eeg/.gitkeep
+!data/processed/gait/.gitkeep
+
+# Large trained model binaries (keep metadata in Git)
+models/eeg/*.pkl
+models/eeg/*.joblib
+models/eeg/*.pt
+models/eeg/*.pth
+models/eeg/*.onnx
+models/gait/*.pkl
+models/gait/*.joblib
+models/gait/*.pt
+models/gait/*.pth
+models/gait/*.onnx
+
+# STM32CubeIDE build outputs
+firmware/**/Debug/
+firmware/**/Release/
+firmware/**/*.elf
+firmware/**/*.bin
+firmware/**/*.hex
+firmware/**/*.map
+firmware/**/*.list
+firmware/**/.settings/
