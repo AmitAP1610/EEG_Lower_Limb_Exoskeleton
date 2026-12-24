@@ -1,0 +1,144 @@
+"""FreeCAD macro for a preliminary, adjustable single-knee bench layout.
+
+All dimensions below are visual layout assumptions in millimetres. The model is
+not approved for fabrication; verify every interface and load-bearing part.
+"""
+import math
+import FreeCAD as App
+import Part
+from FreeCAD import Vector
+
+OUT_DIR = r"D:\PROJECT\Exoskeleton\EEG-Controlled Lower-Limb Exoskeleton\hardware\cad"
+FCSTD_PATH = OUT_DIR + r"\preliminary_knee_bench_layout.FCStd"
+STEP_PATH = OUT_DIR + r"\preliminary_knee_bench_layout.step"
+
+# Layout-only starter values. Replace with measured bench and vendor dimensions.
+BASE_X, BASE_Y, BASE_T = 420.0, 320.0, 12.0
+COLUMN_W, COLUMN_H = 40.0, 520.0
+PIVOT_Z, PIVOT_X = 330.0, 145.0
+UPPER_LINK_C2C, LOWER_LINK_C2C = 280.0, 300.0
+LINK_W, LINK_T = 32.0, 12.0
+MOTOR_ENVELOPE_X, MOTOR_ENVELOPE_Y, MOTOR_ENVELOPE_Z = 170.0, 120.0, 120.0
+PIVOT_DIA = 20.0
+
+try:
+    App.closeDocument(App.ActiveDocument.Name)
+except Exception:
+    pass
+doc = App.newDocument("PreliminaryKneeBenchLayout")
+parts_group = doc.addObject("App::DocumentObjectGroup", "BenchAssembly")
+parts_group.Label = "Preliminary bench assembly (layout concept only)"
+inputs = doc.addObject("App::FeaturePython", "LayoutInputs")
+inputs.Label = "ASSUMED layout inputs — replace before fabrication"
+for name, value, note in [
+    ("BaseLength", BASE_X, "mm; assumed base length"),
+    ("BaseWidth", BASE_Y, "mm; assumed base width"),
+    ("BaseThickness", BASE_T, "mm; assumed plate thickness"),
+    ("ColumnHeight", COLUMN_H, "mm; assumed stand height above base"),
+    ("PivotHeight", PIVOT_Z, "mm; assumed pivot center above base"),
+    ("PivotOffset", PIVOT_X, "mm; assumed pivot from column center"),
+    ("UpperLinkCenterDistance", UPPER_LINK_C2C, "mm; placeholder geometry"),
+    ("LowerLinkCenterDistance", LOWER_LINK_C2C, "mm; placeholder geometry"),
+    ("MotorEnvelopeLength", MOTOR_ENVELOPE_X, "mm; placeholder only, not supplier dimensions"),
+    ("MotorEnvelopeWidth", MOTOR_ENVELOPE_Y, "mm; placeholder only, not supplier dimensions"),
+    ("MotorEnvelopeHeight", MOTOR_ENVELOPE_Z, "mm; placeholder only, not supplier dimensions"),
+    ("PivotDiameter", PIVOT_DIA, "mm; placeholder, bearing/shaft not selected"),
+]:
+    inputs.addProperty("App::PropertyLength", name, "Assumptions", note)
+    setattr(inputs, name, value)
+inputs.addProperty("App::PropertyString", "DesignStatus", "Status")
+inputs.DesignStatus = "CONCEPT ONLY — do not fabricate, wear, or power from this model"
+inputs.addProperty("App::PropertyString", "MotorInterface", "Status")
+inputs.MotorInterface = "UNKNOWN — motor envelope and mounting face are placeholders"
+inputs.addProperty("App::PropertyString", "SafetyStatus", "Status")
+inputs.SafetyStatus = "Bench stand concept; load and safety review not completed"
+
+
+def add_box(name, label, size, base, color):
+    obj = doc.addObject("Part::Feature", name)
+    obj.Label = label
+    obj.Shape = Part.makeBox(size[0], size[1], size[2])
+    obj.Placement.Base = Vector(*base)
+    if obj.ViewObject:
+        obj.ViewObject.ShapeColor = color
+        obj.ViewObject.LineColor = (0.15, 0.18, 0.22)
+    parts_group.addObject(obj)
+    return obj
+
+
+def add_bar(name, label, start, end, width, thickness, color):
+    a, b = Vector(*start), Vector(*end)
+    direction = b.sub(a)
+    length = direction.Length
+    shape = Part.makeBox(width, thickness, length)
+    rotation = App.Rotation(Vector(0, 0, 1), direction)
+    obj = doc.addObject("Part::Feature", name)
+    obj.Label = label
+    obj.Shape = shape
+    obj.Placement = App.Placement(a, rotation)
+    if obj.ViewObject:
+        obj.ViewObject.ShapeColor = color
+        obj.ViewObject.LineColor = (0.15, 0.18, 0.22)
+    parts_group.addObject(obj)
+    return obj
+
+
+def add_y_cylinder(name, label, center, radius, length, color):
+    x, y, z = center
+    shape = Part.makeCylinder(radius, length, Vector(x, y - length / 2, z), Vector(0, 1, 0))
+    obj = doc.addObject("Part::Feature", name)
+    obj.Label = label
+    obj.Shape = shape
+    if obj.ViewObject:
+        obj.ViewObject.ShapeColor = color
+        obj.ViewObject.LineColor = (0.15, 0.18, 0.22)
+    parts_group.addObject(obj)
+    return obj
+
+
+aluminum = (0.72, 0.76, 0.80)
+link_color = (0.38, 0.55, 0.72)
+warning = (0.95, 0.55, 0.15)
+
+# Rigid stand. Foot/base and upright dimensions are deliberately provisional.
+add_box("BasePlate", "BASE — assumed 420 × 320 × 12 mm", (BASE_X, BASE_Y, BASE_T), (-BASE_X / 2, -BASE_Y / 2, 0), aluminum)
+add_box("UprightColumn", "STAND UPRIGHT — assumed 40 × 40 mm section", (COLUMN_W, COLUMN_W, COLUMN_H), (-COLUMN_W / 2, -COLUMN_W / 2, BASE_T), aluminum)
+add_bar("RearBraceLeft", "Stand brace — layout placeholder", (-18, -18, 55), (-180, -130, 470), 22, 18, aluminum)
+add_bar("RearBraceRight", "Stand brace — layout placeholder", (18, -18, 55), (180, -130, 470), 22, 18, aluminum)
+
+# Pivot support cantilever and a simplified twin-cheek joint envelope.
+add_box("PivotCrossArm", "PIVOT SUPPORT ARM — dimensions provisional", (PIVOT_X + 35, 40, 40), (-20, -20, PIVOT_Z - 20), aluminum)
+add_box("PivotCheekNear", "Pivot cheek / bearing carrier — placeholder", (80, 18, 90), (PIVOT_X - 40, -42, PIVOT_Z - 45), aluminum)
+add_box("PivotCheekFar", "Pivot cheek / bearing carrier — placeholder", (80, 18, 90), (PIVOT_X - 40, 24, PIVOT_Z - 45), aluminum)
+add_y_cylinder("PivotPin", "Pivot shaft — diameter and bearing fit TBD", (PIVOT_X, 0, PIVOT_Z), PIVOT_DIA / 2, 92, warning)
+
+# Two-link visual mechanism, shown at one neutral-looking pose for layout review.
+upper_end = (PIVOT_X - UPPER_LINK_C2C * 0.75, 0, PIVOT_Z + UPPER_LINK_C2C * 0.66)
+lower_end = (PIVOT_X + LOWER_LINK_C2C * 0.08, 0, PIVOT_Z - LOWER_LINK_C2C * 0.996)
+add_bar("UpperLink", "UPPER LINK — assumed center distance 280 mm", upper_end, (PIVOT_X, 0, PIVOT_Z), LINK_W, LINK_T, link_color)
+add_bar("LowerLink", "LOWER LINK — assumed center distance 300 mm", (PIVOT_X, 0, PIVOT_Z), lower_end, LINK_W, LINK_T, link_color)
+add_box("UpperCuffBlock", "Upper link sensor/cuff placeholder — not for human wear", (92, 78, 58), (upper_end[0] - 46, -39, upper_end[2] - 29), aluminum)
+add_box("LowerCuffBlock", "Lower link sensor/cuff placeholder — not for human wear", (92, 78, 58), (lower_end[0] - 46, -39, lower_end[2] - 29), aluminum)
+
+# Motor is represented only by a rough rectangular keep-out envelope. The listing
+# gives an 18 mm hollow output and 5.5 kg mass but no mounting-face drawing.
+add_box("MotorPlaceholder", "MOTOR ENVELOPE — PLACEHOLDER, NOT ACTUAL MOTOR CAD", (MOTOR_ENVELOPE_X, MOTOR_ENVELOPE_Y, MOTOR_ENVELOPE_Z), (PIVOT_X - MOTOR_ENVELOPE_X / 2, 48, PIVOT_Z - MOTOR_ENVELOPE_Z / 2), warning)
+add_box("MotorMountPlate", "MOTOR MOUNT PLATE — provisional slotted concept", (130, 12, 170), (PIVOT_X - 65, 35, PIVOT_Z - 85), (0.82, 0.45, 0.18))
+
+# Adjustable stop blocks are visual envelopes, not strength-rated hard stops.
+add_box("StopUpper", "UPPER STOP BLOCK — position/load TBD", (34, 36, 26), (PIVOT_X - 17, -18, PIVOT_Z + 78), warning)
+add_box("StopLower", "LOWER STOP BLOCK — position/load TBD", (34, 36, 26), (PIVOT_X - 17, -18, PIVOT_Z - 104), warning)
+add_box("GuardEnvelope", "GUARD ENVELOPE — provisional keep-out cover", (170, 28, 170), (PIVOT_X - 85, -62, PIVOT_Z - 85), (0.88, 0.78, 0.52))
+
+# Group the non-solid metadata object away from exported solids.
+parts_group.Visibility = True
+inputs.Visibility = False
+doc.recompute()
+doc.recompute()
+doc.saveAs(FCSTD_PATH)
+solids = [obj for obj in parts_group.Group if obj.TypeId == "Part::Feature"]
+Import = __import__("Import")
+Import.export(solids, STEP_PATH)
+print("Saved preliminary CAD layout: " + FCSTD_PATH)
+print("Saved STEP exchange model: " + STEP_PATH)
+

@@ -1,0 +1,16 @@
+Subsystem,Manufacturer,Exact part number,Description,Quantity,Required rating or interface,Vendor,Quote INR,Quote date,Datasheet checked,Status,Notes
+EEG,,,,,,,,,,Not verified,Use one lakh bench build as planning reference
+Controller,,,,,,,,,,Not verified,
+Joint sensing,,,,,,,,,,Not verified,
+IMU sensing,,,,,,,,,,Not verified,
+Foot sensing,,,,,,,,,,Not verified,
+Motor,,,,,,,,,,Hold purchase,Confirm stall current output shaft and regeneration
+Motor driver,,,,,,,,,,Hold purchase,Check continuous and peak current against exact motor
+Motor supply,,,,,,,,,,Hold purchase,Confirm returned energy handling and protection
+Control supply,,,,,,,,,,Not verified,Check contactor coil current
+E-stop,,,,,,,,,,Not verified,Confirm exact contact block variant
+DC contactor,,,,,,,,,,Hold purchase,Confirm coil variant and DC breaking rating
+Fuse and holder,,,,,,,,,,Hold purchase,Rating requires verified motor and driver data
+Mechanical fabrication,,,,,,,,,,Quote required,Keep fabrication at or below planned cap
+Wiring and enclosure,,,,,,,,,,Quote required,
+Test and contingency reserve,,,,,,,,,,Protected,Keep INR 12000 reserve unless budget is revised

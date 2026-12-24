@@ -1,0 +1,10 @@
+From,From pin or terminal,To,To pin or terminal,Signal or rail,Expected voltage,Wire and protection,Datasheet checked,Reviewer,status
+TBD,TBD,TBD,TBD,STM32 to motor driver PWM,TBD,TBD,No,TBD,Unassigned
+TBD,TBD,TBD,TBD,STM32 to motor driver direction or inhibit,TBD,TBD,No,TBD,Unassigned
+TBD,TBD,TBD,TBD,AS5600 I2C,TBD,TBD,No,TBD,Unassigned
+TBD,TBD,TBD,TBD,MPU6050 IMU bus,TBD,TBD,No,TBD,Unassigned
+TBD,TBD,TBD,TBD,Foot sensors through ADS1115,TBD,TBD,No,TBD,Unassigned
+TBD,TBD,TBD,TBD,ACS758 current monitor to ADC,TBD,TBD,No,TBD,Unassigned
+TBD,TBD,TBD,TBD,Limit switch inputs,TBD,TBD,No,TBD,Unassigned
+TBD,TBD,TBD,TBD,USB serial between laptop and STM32,TBD,TBD,No,TBD,Unassigned
+TBD,TBD,TBD,TBD,Hardwired E-stop and contactor coil loop,TBD,TBD,No,TBD,Unassigned

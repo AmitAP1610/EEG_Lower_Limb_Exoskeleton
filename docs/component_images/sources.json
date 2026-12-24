@@ -1,0 +1,340 @@
+[
+  {
+    "number": 1,
+    "title": "ST NUCLEO-F446RE controller — 1",
+    "alt": "ST NUCLEO-F446RE board",
+    "image_url": "https://robiz.net/image/cache/data/gelistirme/nucleo/f446/NUCLEO-F446RE_01-500x500.jpg",
+    "source_page": "https://www.st.com/en/evaluation-tools/nucleo-f446re.html",
+    "local_image": "component_images/01_st_nucleo_f446re_controller_1.jpg"
+  },
+  {
+    "number": 2,
+    "title": "USB-A to Mini-USB-B programming cable — 1",
+    "alt": "USB-A to Mini-USB-B cable",
+    "image_url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/5567/MFG_USB2HABM1M_primary.jpg",
+    "source_page": "https://www.digikey.in/en/products/detail/startech-com/USB2HABM1M/21399118",
+    "local_image": "component_images/02_usb_a_to_mini_usb_b_programming_cable_1.jpg"
+  },
+  {
+    "number": 3,
+    "title": "GY-521 / MPU-6050 IMU — 2",
+    "alt": "GY-521 MPU-6050 IMU",
+    "image_url": "https://serinsy.com/cdn/shop/files/5.jpg?v=1723650914&width=1445",
+    "source_page": "https://product.tdk.com/en/search/sensor/mortion-inertial/imu/info?part_no=MPU-6050",
+    "local_image": "component_images/03_gy_521_mpu_6050_imu_2.webp"
+  },
+  {
+    "number": 4,
+    "title": "AS5600 knee-angle breakout and diametric magnet — 1 set",
+    "alt": "AS5600 angle sensor with magnet",
+    "image_url": "https://probots.co.in/pub/media/catalog/product/cache/d8ddd0f9b0cd008b57085cd218b48832/m/a/magnetic_encoder_sensor_1__1.jpg",
+    "source_page": "https://look.ams-osram.com/m/3ac60b27c91075b5/original/AS5600-FS000133-2-00.pdf",
+    "local_image": "component_images/04_as5600_knee_angle_breakout_and_diametric_magn.jpg"
+  },
+  {
+    "number": 5,
+    "title": "Tekscan FlexiForce A201-100 foot sensor — 2",
+    "alt": "Tekscan A201 sensor family",
+    "image_url": "https://www.luchsinger.it/contents/products/sensore-di-forza-flexiforce-a201-tekscan.jpg",
+    "source_page": "https://www.tekscan.com/products-solutions/force-sensors/flexiforce-a201-sensor",
+    "local_image": "component_images/05_tekscan_flexiforce_a201_100_foot_sensor_2.jpg"
+  },
+  {
+    "number": 6,
+    "title": "ADS1115 ADC breakout for the two foot sensors — 1",
+    "alt": "ADS1115 breakout",
+    "image_url": "https://www.tecneu.com/cdn/shop/files/modulo-ads1115-amplificador-de-ganancia-programable-16-b-adc-650300.jpg?v=1750204354",
+    "source_page": "https://www.ti.com/product/ADS1115",
+    "local_image": "component_images/06_ads1115_adc_breakout_for_the_two_foot_sensors.webp"
+  },
+  {
+    "number": 7,
+    "title": "10 kΩ through-hole resistors for foot-sensor circuits — 2",
+    "alt": "10 kilo-ohm resistor",
+    "image_url": "https://static-01.daraz.pk/p/ed900c5fb2d7c09e6a14285e726a8e7f.jpg",
+    "source_page": "https://www.tekscan.com/products-solutions/force-sensors/flexiforce-a201-sensor",
+    "local_image": "component_images/07_10_k_through_hole_resistors_for_foot_sensor_c.jpg"
+  },
+  {
+    "number": 8,
+    "title": "Omron SS-5GL2-F-2 roller limit switch — 2",
+    "alt": "Omron SS-5GL2 switch family",
+    "image_url": "https://media.rs-online.com/F6866828-01.jpg",
+    "source_page": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-ss.pdf",
+    "local_image": "component_images/08_omron_ss_5gl2_f_2_roller_limit_switch_2.jpg"
+  },
+  {
+    "number": 9,
+    "title": "MyActuator RMD-X8-P20-120-E integrated actuator — 1",
+    "alt": "MyActuator RMD-X8-P20-120-E",
+    "image_url": "https://www.switch-science.com/cdn/shop/files/7e07f366-444a-4378-a081-177b7ec1404a_630x430.png?v=1753431321",
+    "source_page": "https://www.myactuator.com/x8-120details",
+    "local_image": "component_images/09_myactuator_rmd_x8_p20_120_e_integrated_actuat.webp"
+  },
+  {
+    "number": 10,
+    "title": "Waveshare SN65HVD230 CAN transceiver board — 1",
+    "alt": "Waveshare SN65HVD230 CAN board",
+    "image_url": "https://cdn1.botland.store/61880-large_default/sn65hvd230-can-board-waveshare-3945.jpg",
+    "source_page": "https://www.waveshare.com/product/sn65hvd230-can-board.htm",
+    "local_image": "component_images/10_waveshare_sn65hvd230_can_transceiver_board_1.webp"
+  },
+  {
+    "number": 11,
+    "title": "Allegro ACS773LCB-050B-PFF-T motor-current sensor — 1",
+    "alt": "ACS773-family current sensor evaluation board",
+    "image_url": "https://media.digikey.com/Photos/Allegro%20Microsystems/ASEK773ECB-200B-T-DK.JPG",
+    "source_page": "https://www.allegromicro.com/~/media/files/datasheets/acs773-datasheet.pdf",
+    "local_image": "component_images/11_allegro_acs773lcb_050b_pff_t_motor_current_se.jpg"
+  },
+  {
+    "number": 12,
+    "title": "Mean Well RSP-750-48 actuator power supply — 1",
+    "alt": "Mean Well RSP-750-48",
+    "image_url": "https://media.rs-online.com/R7704074-01.jpg",
+    "source_page": "https://www.meanwell.com/Upload/PDF/RSP-750/RSP-750-spec.pdf",
+    "local_image": "component_images/12_mean_well_rsp_750_48_actuator_power_supply_1.jpg"
+  },
+  {
+    "number": 13,
+    "title": "Mean Well HDR-30-24 safety-control power supply — 1",
+    "alt": "Mean Well HDR-30-24",
+    "image_url": "https://www.electronicscomp.com/image/cache/catalog/hdr-30-24-meanwell-smps-1-800x800.jpg",
+    "source_page": "https://www.meanwell.com/Upload/PDF/HDR-30/HDR-30-SPEC.PDF",
+    "local_image": "component_images/13_mean_well_hdr_30_24_safety_control_power_supp.jpg"
+  },
+  {
+    "number": 14,
+    "title": "Omron A22E-M-02 emergency-stop switch — 1",
+    "alt": "Omron A22E-M-02 emergency stop",
+    "image_url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/2517/A22E-M-02%20Series.jpg",
+    "source_page": "https://www.digikey.in/en/products/detail/omron-automation-and-safety/A22E-M-02/549568",
+    "local_image": "component_images/14_omron_a22e_m_02_emergency_stop_switch_1.jpg"
+  },
+  {
+    "number": 15,
+    "title": "Omron G9SE-201 safety relay — 1",
+    "alt": "Omron G9SE-201 safety relay",
+    "image_url": "https://www.tanotis.com/cdn/shop/files/49c5c39970380b8f6e009ad4b0b34f35_1024x.jpg?v=1706913210",
+    "source_page": "https://www.ia.omron.com/products/family/3419/specification.html",
+    "local_image": "component_images/15_omron_g9se_201_safety_relay_1.webp"
+  },
+  {
+    "number": 16,
+    "title": "Albright SW80 DC contactor, 24 V continuous-duty coil variant — 1",
+    "alt": "Albright SW80 DC contactor family",
+    "image_url": "https://www.albrightinternational.com/wpcms/wp-content/uploads/2016/07/SW80.jpg",
+    "source_page": "https://www.albrightinternational.com/products/sw80/",
+    "local_image": "component_images/16_albright_sw80_dc_contactor_24_v_continuous_du.jpg"
+  },
+  {
+    "number": 17,
+    "title": "Normally-open momentary manual-reset pushbutton — 1",
+    "alt": "Green momentary reset button example",
+    "image_url": "https://media.cablematic.com/__sized__/images_1000/tx01200-01-thumbnail-540x540-70.jpg",
+    "source_page": "https://www.ia.omron.com/support/faq/answer/16/faq02358/index.html",
+    "local_image": "component_images/17_normally_open_momentary_manual_reset_pushbutt.jpg"
+  },
+  {
+    "number": 18,
+    "title": "DC fuse and matching enclosed fuse holder, rated at least 58 V DC — 1 set",
+    "alt": "Littelfuse MIDI fuse holder family",
+    "image_url": "https://i.ebayimg.com/images/g/oE8AAOSw0ORlnKnM/s-l1600.jpg",
+    "source_page": "https://www.littelfuse.com/FLEX-MIDI",
+    "local_image": "component_images/18_dc_fuse_and_matching_enclosed_fuse_holder_rat.jpg"
+  },
+  {
+    "number": 19,
+    "title": "OpenBCI Cyton 8-channel EEG board — 1",
+    "alt": "OpenBCI Cyton EEG board",
+    "image_url": "https://uquid.net/01/kf/H57282de86be04c639bdd21d37e1a874bH/Wireless-EEG-Module-Cyton-Biosensing-Board-8-channels-for-Open-BCI-DIY-Brainwave-Arduino-Kit-Support.png_640x640.png",
+    "source_page": "https://shop.openbci.com/products/cyton-biosensing-board-8-channel",
+    "local_image": "component_images/19_openbci_cyton_8_channel_eeg_board_1.avif"
+  },
+  {
+    "number": 20,
+    "title": "OpenBCI Cyton USB dongle — 1, included with item 19",
+    "alt": "OpenBCI Cyton USB dongle",
+    "image_url": "https://shop.openbci.com/cdn/shop/products/DSC02822copy_1946x.jpg?v=1614765650",
+    "source_page": "https://shop.openbci.com/products/cyton-biosensing-board-8-channel",
+    "local_image": "component_images/20_openbci_cyton_usb_dongle_1_included_with_item.webp"
+  },
+  {
+    "number": 21,
+    "title": "OpenBCI EEG Electrode Cap Kit — 1",
+    "alt": "OpenBCI EEG Electrode Cap Kit",
+    "image_url": "https://shop.openbci.com/cdn/shop/products/DSC02945_2890x.jpg?v=1691620647",
+    "source_page": "https://shop.openbci.com/products/openbci-eeg-electrocap",
+    "local_image": "component_images/21_openbci_eeg_electrode_cap_kit_1.webp"
+  },
+  {
+    "number": 22,
+    "title": "OpenBCI Header Pin to Touch Proof Electrode Adapter — 1",
+    "alt": "OpenBCI touch-proof electrode adapter",
+    "image_url": "https://shop.openbci.com/cdn/shop/products/Cyton_Touchproof_Adapter_1946x.png?v=1548871423",
+    "source_page": "https://shop.openbci.com/products/openbci-eeg-electrocap",
+    "local_image": "component_images/22_openbci_header_pin_to_touch_proof_electrode_a.webp"
+  },
+  {
+    "number": 23,
+    "title": "OpenBCI Electrode Cap Gel — 1",
+    "alt": "OpenBCI electrode cap gel",
+    "image_url": "https://shop.openbci.com/cdn/shop/products/electro-gel_16oz_1946x.png?v=1558381467",
+    "source_page": "https://shop.openbci.com/products/electrodegel",
+    "local_image": "component_images/23_openbci_electrode_cap_gel_1.webp"
+  },
+  {
+    "number": 24,
+    "title": "6061-T6 aluminium thigh rails — 2.",
+    "alt": "Concept illustration of custom mechanical parts",
+    "image_url": "component_images/24_37_mechanical_reference.png",
+    "source_page": "",
+    "concept": "true",
+    "local_image": "component_images/24_37_mechanical_reference.png"
+  },
+  {
+    "number": 25,
+    "title": "6061-T6 aluminium shank rails — 2.",
+    "alt": "Concept illustration of custom mechanical parts",
+    "image_url": "component_images/24_37_mechanical_reference.png",
+    "source_page": "",
+    "concept": "true",
+    "local_image": "component_images/24_37_mechanical_reference.png"
+  },
+  {
+    "number": 26,
+    "title": "Knee pivot shaft — 1.",
+    "alt": "Concept illustration of custom mechanical parts",
+    "image_url": "component_images/24_37_mechanical_reference.png",
+    "source_page": "",
+    "concept": "true",
+    "local_image": "component_images/24_37_mechanical_reference.png"
+  },
+  {
+    "number": 27,
+    "title": "Knee pivot bearings — 2.",
+    "alt": "Concept illustration of custom mechanical parts",
+    "image_url": "component_images/24_37_mechanical_reference.png",
+    "source_page": "",
+    "concept": "true",
+    "local_image": "component_images/24_37_mechanical_reference.png"
+  },
+  {
+    "number": 28,
+    "title": "Actuator mounting plate — 1.",
+    "alt": "Concept illustration of custom mechanical parts",
+    "image_url": "component_images/24_37_mechanical_reference.png",
+    "source_page": "",
+    "concept": "true",
+    "local_image": "component_images/24_37_mechanical_reference.png"
+  },
+  {
+    "number": 29,
+    "title": "Knee-output coupling/hub — 1.",
+    "alt": "Concept illustration of custom mechanical parts",
+    "image_url": "component_images/24_37_mechanical_reference.png",
+    "source_page": "",
+    "concept": "true",
+    "local_image": "component_images/24_37_mechanical_reference.png"
+  },
+  {
+    "number": 30,
+    "title": "Adjustable thigh cuff — 1.",
+    "alt": "Concept illustration of custom mechanical parts",
+    "image_url": "component_images/24_37_mechanical_reference.png",
+    "source_page": "",
+    "concept": "true",
+    "local_image": "component_images/24_37_mechanical_reference.png"
+  },
+  {
+    "number": 31,
+    "title": "Adjustable shank cuff — 1.",
+    "alt": "Concept illustration of custom mechanical parts",
+    "image_url": "component_images/24_37_mechanical_reference.png",
+    "source_page": "",
+    "concept": "true",
+    "local_image": "component_images/24_37_mechanical_reference.png"
+  },
+  {
+    "number": 32,
+    "title": "Straps and buckles — 4 sets.",
+    "alt": "Concept illustration of custom mechanical parts",
+    "image_url": "component_images/24_37_mechanical_reference.png",
+    "source_page": "",
+    "concept": "true",
+    "local_image": "component_images/24_37_mechanical_reference.png"
+  },
+  {
+    "number": 33,
+    "title": "EVA foam contact padding — 2 pieces.",
+    "alt": "Concept illustration of custom mechanical parts",
+    "image_url": "component_images/24_37_mechanical_reference.png",
+    "source_page": "",
+    "concept": "true",
+    "local_image": "component_images/24_37_mechanical_reference.png"
+  },
+  {
+    "number": 34,
+    "title": "Rigid flexion and extension travel stops — 2.",
+    "alt": "Concept illustration of custom mechanical parts",
+    "image_url": "component_images/24_37_mechanical_reference.png",
+    "source_page": "",
+    "concept": "true",
+    "local_image": "component_images/24_37_mechanical_reference.png"
+  },
+  {
+    "number": 35,
+    "title": "Protective knee-joint cover — 1.",
+    "alt": "Concept illustration of custom mechanical parts",
+    "image_url": "component_images/24_37_mechanical_reference.png",
+    "source_page": "",
+    "concept": "true",
+    "local_image": "component_images/24_37_mechanical_reference.png"
+  },
+  {
+    "number": 36,
+    "title": "Rigid table/floor-mounted test stand — 1.",
+    "alt": "Concept illustration of custom mechanical parts",
+    "image_url": "component_images/24_37_mechanical_reference.png",
+    "source_page": "",
+    "concept": "true",
+    "local_image": "component_images/24_37_mechanical_reference.png"
+  },
+  {
+    "number": 37,
+    "title": "M4/M6/M8 bolts, locknuts, washers and spacers — 1 CAD-sized assortment.",
+    "alt": "Concept illustration of custom mechanical parts",
+    "image_url": "component_images/24_37_mechanical_reference.png",
+    "source_page": "",
+    "concept": "true",
+    "local_image": "component_images/24_37_mechanical_reference.png"
+  },
+  {
+    "number": 38,
+    "title": "Motor-power wire, CAN cable, sensor wire, terminal blocks, crimp lugs, cable glands and electrical enclosure — 1 set",
+    "alt": "Example electrical assembly accessories",
+    "image_url": "https://codienlocphat.com/uploads/images/2019/12/1577243257-single_product1-4.jpg",
+    "local_image": "component_images/38_motor_power_wire_can_cable_sensor_wire_termin.jpg"
+  },
+  {
+    "number": 39,
+    "title": "Digital multimeter — 1",
+    "alt": "Fluke 17B+ digital multimeter example",
+    "image_url": "https://i5.walmartimages.cl/asr/173a2528-822d-4de2-b5ab-2780e79d19c0.1bace6250bf95eea217d93164cae095f.jpeg?odnBg=ffffff&odnHeight=2000&odnWidth=2000",
+    "local_image": "component_images/39_digital_multimeter_1.webp"
+  },
+  {
+    "number": 40,
+    "title": "Current-limited laboratory DC supply — access to 1",
+    "alt": "Korad KA3005P laboratory supply example",
+    "image_url": "https://www.welectron.com/media/image/product/9623/lg/korad-ka3005p-labornetzteil-schraubklemmen.jpg",
+    "local_image": "component_images/40_current_limited_laboratory_dc_supply_access_t.jpg"
+  },
+  {
+    "number": 41,
+    "title": "Laptop or PC with USB, data storage and dashboard software — 1",
+    "alt": "Example laptop USB ports",
+    "image_url": "https://www.repararpcmicrocomputer.es/img/servicios/00035G.webp",
+    "local_image": "component_images/41_laptop_or_pc_with_usb_data_storage_and_dashbo.webp"
+  }
+]

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780" role="img" aria-labelledby="title description">
+  <title id="title">Bench knee prototype power and signal architecture</title>
+  <desc id="description">Conceptual separation of laptop and EEG, STM32 sensors and driver signals, and fused 24 volt motor power with a hardwired emergency stop and contactor. No connector pins are assigned.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#334155;stroke-width:2;rx:12}
+      .safe{fill:#fff7ed;stroke:#c2410c;stroke-width:2;rx:12}
+      .power{fill:#fef2f2;stroke:#b91c1c;stroke-width:2;rx:12}
+      .title{font:700 24px Arial,sans-serif;fill:#0f172a}
+      .label{font:700 17px Arial,sans-serif;fill:#0f172a}
+      .small{font:14px Arial,sans-serif;fill:#334155}
+      .note{font:14px Arial,sans-serif;fill:#7c2d12}
+      .signal{fill:none;stroke:#2563eb;stroke-width:3;marker-end:url(#arrow-blue)}
+      .pwr{fill:none;stroke:#dc2626;stroke-width:4;marker-end:url(#arrow-red)}
+      .sense{fill:none;stroke:#475569;stroke-width:2.5;marker-end:url(#arrow-gray)}
+    </style>
+  </defs>
+  <rect width="1280" height="780" fill="#f8fafc"/>
+  <text x="40" y="48" class="title">EEG knee bench prototype — conceptual architecture</text>
+  <text x="40" y="76" class="small">Blue: data / low-voltage control • Red: motor power • Gray: measured signals • Not a build-ready wiring drawing</text>
+
+  <rect x="42" y="118" width="310" height="112" class="box"/>
+  <text x="64" y="151" class="label">Laptop — Python dashboard</text>
+  <text x="64" y="179" class="small">Simulation, plots, logs, high-level requests</text>
+  <text x="64" y="202" class="small">Must not generate motor PWM</text>
+
+  <rect x="42" y="270" width="310" height="102" class="box"/>
+  <text x="64" y="303" class="label">Battery EEG device</text>
+  <text x="64" y="332" class="small">Raw sample stream to laptop; interface TBD</text>
+  <path d="M196 270 L196 235" class="signal"/>
+
+  <rect x="420" y="145" width="335" height="180" class="box"/>
+  <text x="445" y="180" class="label">STM32 NUCLEO-F446RE</text>
+  <text x="445" y="211" class="small">Serial request parser + heartbeat watchdog</text>
+  <text x="445" y="238" class="small">Sensor checks, joint limits, current limit</text>
+  <text x="445" y="265" class="small">Authoritative motor inhibit and control</text>
+  <text x="445" y="294" class="note">Exact pins / levels: TBD from datasheets</text>
+  <path d="M352 174 L420 174" class="signal"/>
+  <text x="356" y="159" class="small">USB serial</text>
+
+  <rect x="860" y="115" width="365" height="176" class="box"/>
+  <text x="885" y="150" class="label">Sensor modules → STM32</text>
+  <text x="885" y="180" class="small">2× MPU-6050 IMU (bus TBD)</text>
+  <text x="885" y="206" class="small">AS5600 joint angle (I²C)</text>
+  <text x="885" y="232" class="small">2× foot sensors → ADS1115 ADC</text>
+  <text x="885" y="258" class="small">Limit switches + ACS758 current module</text>
+  <path d="M860 256 L756 256" class="sense"/>
+
+  <rect x="860" y="337" width="365" height="124" class="safe"/>
+  <text x="885" y="372" class="label">Independent E-stop loop</text>
+  <text x="885" y="402" class="small">Latching 2NC E-stop → contactor coil loop</text>
+  <text x="885" y="432" class="note">Hardwired path; exact circuit requires review</text>
+  <path d="M860 399 L810 399 L810 515 L744 515" class="sense"/>
+
+  <rect x="420" y="450" width="335" height="120" class="power"/>
+  <text x="445" y="484" class="label">24 V motor supply</text>
+  <text x="445" y="513" class="small">DC-rated fuse → contactor → driver power</text>
+  <text x="445" y="542" class="note">Current / regeneration compatibility TBD</text>
+
+  <rect x="860" y="505" width="365" height="118" class="power"/>
+  <text x="885" y="540" class="label">Cytron MD30C R2 driver</text>
+  <text x="885" y="569" class="small">PWM + direction from STM32; inhibit design TBD</text>
+  <text x="885" y="598" class="small">Driver current and thermal limits must be checked</text>
+  <path d="M755 480 L860 480 L860 541" class="pwr"/>
+  <path d="M755 280 L807 280 L807 610 L860 610" class="signal"/>
+
+  <rect x="860" y="664" width="365" height="74" class="power"/>
+  <text x="885" y="696" class="label">24 V geared motor on rigid bench stand</text>
+  <text x="885" y="721" class="small">No person attached to powered mechanism</text>
+  <path d="M1042 623 L1042 664" class="pwr"/>
+
+  <rect x="42" y="438" width="310" height="142" class="safe"/>
+  <text x="64" y="473" class="label">24 V control supply</text>
+  <text x="64" y="502" class="small">Contactor coil / control parts, exact load TBD</text>
+  <text x="64" y="531" class="small">Separate 5 V logic rail as required</text>
+  <text x="64" y="560" class="note">Never connect EEG board to motor supply</text>
+  <path d="M352 485 L420 485" class="sense"/>
+</svg>
