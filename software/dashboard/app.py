@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+import time
+
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -19,6 +23,133 @@ TELEMETRY_COLUMNS = {
     "Forefoot pressure (a.u.)",
     "EEG sample (a.u.)",
 }
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+WEBOTS_FILE = PROJECT_ROOT / "logs" / "webots_eeg_comparison_live.json"
+EEG_COMPARISON_FILE = PROJECT_ROOT / "data" / "processed" / "webots_eeg_comparison.json"
+WEBOTS_FIELDS = {
+    "time_s": "Simulation time (s)",
+    "target_deg": "Knee target (deg)",
+    "knee_deg": "Measured knee angle (deg)",
+    "thigh_deg": "Thigh inclination (deg)",
+    "shank_deg": "Shank inclination (deg)",
+    "heel_contact": "Heel contact",
+    "forefoot_contact": "Forefoot contact",
+}
+WEBOTS_EEG_FIELDS = {
+    "eeg_uv": "Recorded Cz EEG (µV)",
+    "eeg_foot_score": "Feet imagery score",
+    "recording_time_s": "Recording time (s)",
+    "movement_request": "Movement request (0/1)",
+}
+
+
+def render_webots_telemetry() -> None:
+    """Read one complete simulator snapshot and show its age and recent samples."""
+    try:
+        snapshot = json.loads(WEBOTS_FILE.read_text(encoding="utf-8"))
+        if snapshot["version"] != 1 or snapshot["source"] != "webots":
+            raise ValueError("Incompatible telemetry format")
+        age = time.time() - float(snapshot["updated_at"])
+        stream = pd.DataFrame(snapshot["samples"])
+        has_eeg = set(WEBOTS_EEG_FIELDS) <= set(stream.columns)
+        fields = WEBOTS_FIELDS | WEBOTS_EEG_FIELDS if has_eeg else WEBOTS_FIELDS
+        stream = stream[list(fields)]
+        stream = stream.apply(pd.to_numeric, errors="raise")
+        if stream.empty or not np.isfinite(stream.to_numpy()).all() or not np.isfinite(age):
+            raise ValueError("Invalid telemetry samples")
+    except FileNotFoundError:
+        st.info("Waiting for Webots. Open wearable_knee.wbt and press Play.")
+        return
+    except PermissionError:
+        st.info("Refreshing the Webots telemetry snapshot.")
+        return
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        st.error(f"Could not read Webots telemetry. {error}")
+        return
+
+    stream = stream.rename(columns=fields)
+    latest = stream.iloc[-1]
+    if age > 3:
+        st.warning("Webots telemetry is stale. The charts show the last received values.")
+    else:
+        st.success(f"Receiving Webots telemetry · simulation time {latest['Simulation time (s)']:.2f} s")
+    knee, thigh, shank = st.columns(3)
+    knee.metric("Measured knee angle", f"{latest['Measured knee angle (deg)']:.1f}°")
+    thigh.metric("Thigh inclination", f"{latest['Thigh inclination (deg)']:.1f}°")
+    shank.metric("Shank inclination", f"{latest['Shank inclination (deg)']:.1f}°")
+    st.write(
+        f"Heel contact **{'Yes' if latest['Heel contact'] else 'No'}** · "
+        f"Forefoot contact **{'Yes' if latest['Forefoot contact'] else 'No'}**"
+    )
+    if has_eeg:
+        request = bool(latest["Movement request (0/1)"])
+        st.caption(
+            f"{snapshot.get('recording', 'Recorded EEG')} · "
+            f"recording time {latest['Recording time (s)']:.2f} s"
+        )
+        st.caption(snapshot.get("detector", "Recorded EEG detector"))
+        st.write(f"EEG movement request **{'Detected' if request else 'Idle'}**")
+        waveform, decision = st.columns(2)
+        with waveform:
+            st.line_chart(
+                stream, x="Simulation time (s)", y="Recorded Cz EEG (µV)",
+                height=220, alt="Recorded Cz EEG waveform during replay",
+            )
+        with decision:
+            st.line_chart(
+                stream, x="Simulation time (s)", y=["Feet imagery score", "Movement request (0/1)"],
+                height=220, alt="Classifier score and movement request during EEG replay",
+            )
+    else:
+        st.info("Recorded EEG telemetry is unavailable in this run. Reload Webots with the prepared EEG recording.")
+    st.line_chart(
+        stream, x="Simulation time (s)", y=list(WEBOTS_FIELDS.values())[1:5],
+        alt="Knee target, measured joint angle, and virtual thigh and shank inclinations",
+    )
+    st.line_chart(
+        stream, x="Simulation time (s)", y=["Heel contact", "Forefoot contact"],
+        height=180, alt="Virtual heel and forefoot contacts, where one means contact",
+    )
+    st.download_button(
+        "Download Webots window as CSV",
+        stream.to_csv(index=False).encode("utf-8"), "webots_knee_telemetry.csv", "text/csv",
+        key="download_webots",
+    )
+
+
+def render_eeg_comparison() -> None:
+    """Show held-out evaluation separately from the live replay."""
+    try:
+        report = json.loads(EEG_COMPARISON_FILE.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return
+    except (OSError, ValueError):
+        st.warning("The saved EEG comparison could not be read.")
+        return
+    with st.expander("Held-out EEG evaluation", expanded=True):
+        st.caption(
+            "Four participants, one held-out run each. Each person's model uses two separate "
+            "calibration runs. False request starts are new requests that begin during a labelled non-feet period."
+        )
+        groups = {"All held-out runs": report["pooled"], **report["participants"]}
+        rows = [
+            {
+                "Recording group": group,
+                "Detector": label.title(),
+                "Balanced accuracy": f"{result['balanced_accuracy']:.1%}",
+                "False-positive windows": result["fp"],
+                "False-positive rate": f"{result['false_positive_rate']:.1%}",
+                "False request starts": result.get("false_request_onsets"),
+                "Missed feet windows": result["fn"],
+            }
+            for group, results in groups.items()
+            for label, result in results.items()
+        ]
+        st.dataframe(
+            pd.DataFrame(rows), hide_index=True,
+            alt="Baseline and candidate accuracy, false positives, and misses by held-out recording group",
+        )
 
 
 def make_sample_stream(sample_id: int) -> pd.DataFrame:
@@ -69,6 +200,19 @@ def render_dashboard() -> None:
         layout="wide",
     )
     st.title("EEG-Controlled Lower-Limb Exoskeleton")
+    source = st.sidebar.radio(
+        "Telemetry source",
+        ["Synthetic or CSV replay", "Webots live"],
+        index=1 if st.query_params.get("source") == "webots" else 0,
+        key="telemetry_source",
+    )
+    if source == "Webots live":
+        st.caption("Virtual knee encoder, thigh and shank IMUs, and binary insole contact sensors.")
+        st.caption("The Python controller classifies replayed EEG windows and requests virtual knee flexion.")
+        st.fragment(run_every=0.5)(render_webots_telemetry)()
+        render_eeg_comparison()
+        return
+
     st.caption(
         "Laptop simulation | Sample signals only; no physical sensors or motor are connected"
     )

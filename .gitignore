@@ -27,6 +27,8 @@ htmlcov/
 # IDE & OS files
 .vscode/
 .idea/
+*.blend1
+simulation/webots/worlds/.*.wbproj
 *.swp
 *.swo
 Thumbs.db

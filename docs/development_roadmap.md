@@ -1,6 +1,6 @@
 # First prototype development plan
 
-**Target:** the [₹1,00,000 single-knee bench build](one_lakh_bench_build.md). The powered mechanism is fixed to a rigid stand. A person may wear the separate battery-powered EEG electrodes, but no person is attached to the powered knee mechanism. The ₹12,000 reserve stays available for shipping, replacements, and quote variation.
+**Project direction:** the long-term goal is the PPT-inspired wearable one-leg knee-assist concept. The [long-term wearable plan](long_term_wearable_plan.md) and [full-system digital twin plan](full_system_simulation_plan.md) are the main references. The current first physical prototype target remains a [₹1,00,000 single-knee bench build](one_lakh_bench_build.md), fixed to a rigid stand, with a ₹12,000 reserve. No person is attached to the powered knee mechanism.
 
 **Current state:** the laptop dashboard now generates synthetic EEG-like, knee-angle, IMU, and foot-contact data; shows calculated sample gait metrics; simulates safety faults; and downloads/replays CSV sessions. The Python EEG classifier, real EEG acquisition, real sensor acquisition, STM32 firmware, CAD, and powered hardware are not implemented. Simulation cannot validate physical safety or sensor/EEG performance.
 
@@ -37,6 +37,12 @@ Open the local address printed by Streamlit in your browser. It now shows genera
 **Implemented:** reproducible synthetic signals, a dashboard refresh control, fault-state selector (communication loss, invalid data, joint limit, over-current, E-stop), basic gait metrics, CSV download, and replay of CSVs with required telemetry columns. The demo classifier is explicitly unconnected. Keep motion as a *request*; never implement direct PC control of motor PWM. Define units and message fields before connecting real sensors.
 
 **Status:** dashboard simulation features are implemented. Automated verification for every fault, malformed replay files, and metric edge cases remains a software task. Simulated signals cannot establish real EEG accuracy, sensor accuracy, or physical stopping performance.
+
+## Stage 2B — Full-system digital twin before fabrication
+
+**Plan:** build an articulated 3D model of the long-term wearable leg, a virtual knee actuator, virtual joint/IMU/foot/current sensors, EEG replay and classifier interface, shared-control gate, simulated embedded protocol, fault injection and dashboard logging. Use Blender for geometry/presentation and an articulated physics simulator for the time-stepped moving model; connect the model and Python by a documented interface. See the [Blender wearable geometry workflow](blender_wearable_geometry_workflow.md) for measurements, calculation rules and modeling steps, and [full_system_simulation_plan.md](full_system_simulation_plan.md) for the models, scenarios and acceptance gates.
+
+**Status:** planned, not implemented. Today's dashboard waveform generator is not the full-system simulation. The 16-week target should produce a credible **bench digital twin and bench report**, not claim a validated wearable or clinical-ready system. Simulated hard-stop/E-stop behavior does not prove a real mechanical stop or power cutoff.
 
 ## Stage 3 — Finish drawings and confirm the complete hardware set
 
@@ -80,4 +86,6 @@ Open the local address printed by Streamlit in your browser. It now shows genera
 
 ## Next task
 
-Collect the Stage 3 measurement and supplier inputs in [stage3_design_inputs.md](stage3_design_inputs.md), then create and review the dimensioned bench assembly in CAD. Finish software verification for Stage 2 (gait metric edge cases, CSV replay errors, and all simulated inhibit conditions) before relying on those software features. Do not buy the motor/power combination until stall current and regenerative-energy handling are confirmed. Real EEG acquisition and gait sensing need the Stage 4 hardware.
+Define the full-system simulator state/message schema and create an articulated one-knee model, then add actuator, sensor and fault models according to [full_system_simulation_plan.md](full_system_simulation_plan.md). In parallel, collect Stage 3 measurements and exact motor drawings. Finish Stage 2 verification before relying on the current software, and confirm motor stall current/regeneration before buying the motor/power combination.
+
+The staged plan is reconciled with the PPT and long-term wearable requirements in [long_term_wearable_plan.md](long_term_wearable_plan.md). Its 16-week target is for bench proof-of-concept work only; wearable engineering and human evaluation require separate design and safety gates.
