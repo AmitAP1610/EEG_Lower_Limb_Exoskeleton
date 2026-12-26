@@ -80,6 +80,14 @@ class RecordedReplay:
         self.gate = DecisionGate(**self.model.get("gate", {}))
         self.index = -1
         self.score = 0.0
+        self.first_index = 0
+
+    def restart_at(self, simulation_time):
+        """Require a new full window after the stream resumes or the operator re-arms."""
+        absolute = int(simulation_time * SAMPLE_HZ + 1e-8)
+        self.reset()
+        self.cycle, self.first_index = divmod(absolute, len(self.display))
+        self.index = self.first_index - 1
 
     def sample_at(self, simulation_time):
         absolute = int(simulation_time * SAMPLE_HZ + 1e-8)
@@ -89,7 +97,7 @@ class RecordedReplay:
             self.cycle = cycle
         for sample_index in range(self.index + 1, index + 1):
             start = sample_index + 1 - WINDOW_SAMPLES
-            if start >= 0 and start % DECISION_SAMPLES == 0:
+            if start >= self.first_index and (start - self.first_index) % DECISION_SAMPLES == 0:
                 channels = [channel[start:sample_index + 1] for channel in self.samples]
                 projected = [
                     [sum(weight * value for weight, value in zip(weights, column)) for column in zip(*channels)]

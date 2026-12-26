@@ -2,6 +2,8 @@
 
 Separate embedded firmware project for the **STM32 Nucleo-F446RE** using **STM32CubeIDE**, **STM32 HAL**, and **C/C++**.
 
+The [v1 Python-to-STM32 wire format](../../docs/stm32_wire_protocol.md) is exercised by the Webots virtual controller. The C firmware and hardware serial transport are pending.
+
 > **Safety Rule:** Real-time motor control, joint-limit enforcement, over-current protection, communication watchdogs, and final safety stops reside exclusively here. Do **not** rely on Python or AI to stop the motor.
 
 ## Module Layout

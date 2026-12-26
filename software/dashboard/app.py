@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from software.control.simulated_eeg_interlock import ESTOP_REASON, send_fault_command
 from software.gait_analysis.metrics.gait_metrics import calculate_gait_metrics
 from software.gait_analysis.metrics.gait_metrics import GaitMetricsSummary
 
@@ -25,7 +26,7 @@ TELEMETRY_COLUMNS = {
 }
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-WEBOTS_FILE = PROJECT_ROOT / "logs" / "webots_eeg_comparison_live.json"
+WEBOTS_FILE = PROJECT_ROOT / "logs" / "webots_eeg_interlock_live.json"
 EEG_COMPARISON_FILE = PROJECT_ROOT / "data" / "processed" / "webots_eeg_comparison.json"
 WEBOTS_FIELDS = {
     "time_s": "Simulation time (s)",
@@ -42,6 +43,102 @@ WEBOTS_EEG_FIELDS = {
     "recording_time_s": "Recording time (s)",
     "movement_request": "Movement request (0/1)",
 }
+WEBOTS_FAULT_FIELDS = {
+    "accepted_request": "Accepted movement request (0/1)",
+    "eeg_available": "EEG available (0/1)",
+    "armed": "Controller armed (0/1)",
+    "stop_latched": "Stop latched (0/1)",
+}
+WEBOTS_FRESHNESS_FIELDS = {
+    "eeg_packet_received": "EEG packet received (0/1)",
+    "eeg_sample_time_s": "EEG sample timestamp (s)",
+    "eeg_sample_age_s": "EEG sample age (s)",
+}
+WEBOTS_STM32_FIELDS = {
+    "stm32_boot_id": "STM32 boot ID",
+    "stm32_armed": "STM32 armed (0/1)",
+    "stm32_heartbeat_age_ms": "STM32 heartbeat age (ms)",
+    "stm32_rejected_motion": "Rejected STM32 movement requests",
+}
+
+
+def render_virtual_stm32(snapshot, stale: bool) -> None:
+    stm = snapshot.get("stm32")
+    if stm is None:
+        return
+    st.subheader("Virtual STM32 link tests")
+    age = stm["heartbeat_age_ms"]
+    heartbeat = "Waiting" if age is None else f"{age} ms since the last heartbeat"
+    st.write(f"Controller **{stm['state']}** · Boot **{stm['boot_id']}** · {heartbeat}")
+    if stm["reason"]:
+        st.warning(f"STM32 stop reason: {stm['reason']}")
+    if stm["pending"]:
+        st.info("Waiting for the next knee flexion to trigger the link test.")
+    if stm["heartbeat_suppressed"]:
+        st.write("Host heartbeat transmission is paused.")
+    controls = (
+        ("link_loss", "Lose heartbeat on flexion"), ("link_restore", "Restore heartbeat"),
+        ("link_restart", "Restart STM32 on flexion"), ("link_reset", "Reset STM32 stop"),
+        ("link_arm", "Re-arm STM32"),
+    )
+    for column, (action, label) in zip(st.columns(len(controls)), controls):
+        if column.button(label, key=f"webots_{action}", disabled=stale):
+            try:
+                send_fault_command(snapshot["run_id"], action)
+            except (OSError, ValueError) as error:
+                st.error(f"Could not send simulation command. {error}")
+    if stm["events"]:
+        last = stm["events"][-1]
+        st.write(f"Latest STM32 event at **{last['time_s']:.2f} s** · {last['message']}")
+        with st.expander("STM32 test history", expanded=True):
+            for event in reversed(stm["events"]):
+                st.write(f"{event['time_s']:.2f} s · {event['knee_deg']:.1f}° · {event['message']}")
+
+
+def render_webots_fault_controls(snapshot, stale: bool) -> None:
+    interlock = snapshot.get("interlock")
+    if interlock is None:
+        return
+    st.subheader("EEG fault tests")
+    status = interlock.get("eeg_status", "Fresh" if interlock["eeg_available"] else "Interrupted")
+    age = interlock.get("eeg_sample_age_s")
+    age_text = f" · sample age **{age * 1000:.0f} ms**" if age is not None else ""
+    st.write(f"Controller **{interlock['state']}** · EEG **{status}**{age_text}")
+    if interlock["reason"]:
+        st.warning(f"Stop reason: {interlock['reason']}")
+    if interlock["interrupt_pending"]:
+        st.info("Waiting for the next knee flexion to trigger the scheduled stop test.")
+    controls = (
+        ("interrupt", "Interrupt on next flexion"),
+        ("stale", "Freeze EEG on next flexion"),
+        ("restore", "Restore EEG"),
+        ("reset", "Reset stop"),
+        ("arm", "Re-arm"),
+    )
+    if "estop_pressed" in interlock:
+        st.write(f"Simulated E-stop **{'Pressed' if interlock['estop_pressed'] else 'Released'}**")
+        controls += (
+            ("estop", "Press E-stop now"),
+            ("estop_on_flexion", "E-stop on next flexion"),
+            ("release_estop", "Release E-stop"),
+        )
+    columns = [*st.columns(5), *st.columns(3)] if len(controls) > 5 else st.columns(5)
+    for column, (action, label) in zip(columns, controls):
+        if column.button(label, key=f"webots_{action}", disabled=stale):
+            try:
+                send_fault_command(snapshot["run_id"], action)
+            except (OSError, ValueError) as error:
+                st.error(f"Could not send simulation command. {error}")
+    if interlock["events"]:
+        event = interlock["events"][-1]
+        st.write(f"Latest event at **{event['time_s']:.2f} s** · {event['message']}")
+        last_stop = next((item for item in reversed(interlock["events"])
+                          if item["message"] in {"Stale EEG data", "EEG stream interrupted", ESTOP_REASON}), None)
+        if last_stop and not interlock["reason"]:
+            st.caption(f"Last stop reason: {last_stop['message']} at {last_stop['time_s']:.2f} s")
+        with st.expander("EEG fault test history"):
+            for event in reversed(interlock["events"]):
+                st.write(f"{event['time_s']:.2f} s · {event['knee_deg']:.1f}° · {event['message']}")
 
 
 def render_webots_telemetry() -> None:
@@ -53,11 +150,30 @@ def render_webots_telemetry() -> None:
         age = time.time() - float(snapshot["updated_at"])
         stream = pd.DataFrame(snapshot["samples"])
         has_eeg = set(WEBOTS_EEG_FIELDS) <= set(stream.columns)
+        has_fault = set(WEBOTS_FAULT_FIELDS) <= set(stream.columns)
+        has_freshness = set(WEBOTS_FRESHNESS_FIELDS) <= set(stream.columns)
+        has_stm32 = set(WEBOTS_STM32_FIELDS) <= set(stream.columns)
         fields = WEBOTS_FIELDS | WEBOTS_EEG_FIELDS if has_eeg else WEBOTS_FIELDS
+        if has_fault:
+            fields = fields | WEBOTS_FAULT_FIELDS
+        if has_freshness:
+            fields = fields | WEBOTS_FRESHNESS_FIELDS
+        if has_stm32:
+            fields = fields | WEBOTS_STM32_FIELDS
+        if "estop_pressed" in stream.columns:
+            fields = fields | {"estop_pressed": "E-stop pressed (0/1)"}
         stream = stream[list(fields)]
         stream = stream.apply(pd.to_numeric, errors="raise")
-        if stream.empty or not np.isfinite(stream.to_numpy()).all() or not np.isfinite(age):
+        gap_fields = ["eeg_uv", "eeg_foot_score", "recording_time_s"] if has_eeg and has_fault else []
+        freshness_gaps = ["eeg_sample_time_s", "eeg_sample_age_s"] if has_freshness else []
+        optional_age = ["stm32_heartbeat_age_ms"] if has_stm32 else []
+        required = stream.drop(columns=gap_fields + freshness_gaps + optional_age)
+        if stream.empty or not np.isfinite(required.to_numpy()).all() or not np.isfinite(age):
             raise ValueError("Invalid telemetry samples")
+        if gap_fields and not np.isfinite(stream.loc[stream["eeg_available"] == 1, gap_fields].to_numpy()).all():
+            raise ValueError("Available EEG samples must be finite")
+        if freshness_gaps and not np.isfinite(stream.loc[stream["eeg_packet_received"] == 1, freshness_gaps].to_numpy()).all():
+            raise ValueError("Received EEG packets must have a finite timestamp and age")
     except FileNotFoundError:
         st.info("Waiting for Webots. Open wearable_knee.wbt and press Play.")
         return
@@ -74,6 +190,8 @@ def render_webots_telemetry() -> None:
         st.warning("Webots telemetry is stale. The charts show the last received values.")
     else:
         st.success(f"Receiving Webots telemetry · simulation time {latest['Simulation time (s)']:.2f} s")
+    render_virtual_stm32(snapshot, stale=age > 3)
+    render_webots_fault_controls(snapshot, stale=age > 3)
     knee, thigh, shank = st.columns(3)
     knee.metric("Measured knee angle", f"{latest['Measured knee angle (deg)']:.1f}°")
     thigh.metric("Thigh inclination", f"{latest['Thigh inclination (deg)']:.1f}°")
@@ -84,12 +202,15 @@ def render_webots_telemetry() -> None:
     )
     if has_eeg:
         request = bool(latest["Movement request (0/1)"])
+        eeg_available = not has_fault or bool(latest["EEG available (0/1)"])
+        position_label = f"recording time {latest['Recording time (s)']:.2f} s" if eeg_available else "recording signal unavailable"
         st.caption(
             f"{snapshot.get('recording', 'Recorded EEG')} · "
-            f"recording time {latest['Recording time (s)']:.2f} s"
+            f"{position_label}"
         )
         st.caption(snapshot.get("detector", "Recorded EEG detector"))
-        st.write(f"EEG movement request **{'Detected' if request else 'Idle'}**")
+        request_label = ("Detected" if request else "Idle") if eeg_available else "Unavailable"
+        st.write(f"EEG movement request **{request_label}**")
         waveform, decision = st.columns(2)
         with waveform:
             st.line_chart(
@@ -97,9 +218,12 @@ def render_webots_telemetry() -> None:
                 height=220, alt="Recorded Cz EEG waveform during replay",
             )
         with decision:
+            decision_series = ["Feet imagery score", "Movement request (0/1)"]
+            if has_fault:
+                decision_series.append("Accepted movement request (0/1)")
             st.line_chart(
-                stream, x="Simulation time (s)", y=["Feet imagery score", "Movement request (0/1)"],
-                height=220, alt="Classifier score and movement request during EEG replay",
+                stream, x="Simulation time (s)", y=decision_series,
+                height=220, alt="Classifier score, detected requests, and requests accepted by Webots",
             )
     else:
         st.info("Recorded EEG telemetry is unavailable in this run. Reload Webots with the prepared EEG recording.")
